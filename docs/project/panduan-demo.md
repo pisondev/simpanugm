@@ -1,6 +1,6 @@
 # Panduan Demo SimpanUGM
 
-Edisi UI baru, 22 Oktober 2026. Acuan kode antarmuka: `babf757`, branch `feat/web-login-demo-guide`.
+Edisi UI baru, diperbarui 2 Desember 2026. Acuan kode antarmuka: `216db94`, branch `main`.
 
 ## Panduan Demo SimpanUGM
 
@@ -34,37 +34,33 @@ Nama fitur di panduan sama dengan yang terlihat pada dashboard. **Fitur AI dicet
 
 Selesaikan build dan latihan sebelum presentasi dimulai.
 
-| Alamat                        | Kapan dipakai                                                                               |
-| ----------------------------- | ------------------------------------------------------------------------------------------- |
-| `http://localhost:3001/masuk` | Preview UI terbaru yang saat panduan ini dibuat sudah berjalan. Pilih karakter untuk masuk. |
-| `http://localhost:8000/masuk` | Versi Docker. Tampilannya baru setelah web dibangun dari branch yang sama.                  |
-| `http://localhost:8025`       | Mailpit untuk verifikasi email atau pemulihan akun uji.                                     |
+| Alamat                        | Kapan dipakai                                                              |
+| ----------------------------- | -------------------------------------------------------------------------- |
+| `http://localhost:8000/masuk` | Alamat demo. UI baru sudah dibangun di Docker. Pilih karakter untuk masuk. |
+| `http://localhost:8025`       | Mailpit untuk verifikasi email atau pemulihan akun uji.                    |
 
-### Jika menyiapkan ulang dari repository
+### Cara termudah di laptop presentasi: tiga ikon desktop
+
+| Ikon                          | Fungsi                                                                                                                                                                                                   |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Jalankan SimpanUGM**        | Menyalakan Docker Desktop dan layanan bila perlu, memeriksa 20 butir kesehatan serta cerita demo, lalu membuka halaman masuk. Aman diklik berulang: bila sudah berjalan, ikon hanya memeriksa.           |
+| **Reset Data Demo SimpanUGM** | Mengembalikan semua cerita demo ke awal setelah konfirmasi (ketik y lalu Enter): payung siap serah, kunci di penemu, kalkulator menunggu info, earbuds belum diklaim. Pakai sebelum latihan atau tampil. |
+| **Matikan SimpanUGM**         | Mematikan semua layanan setelah demo. Data tetap tersimpan untuk sesi berikutnya.                                                                                                                        |
+
+### Cara manual dari repository
 
 ```powershell
-git switch feat/web-login-demo-guide
+git switch main
 git pull --ff-only
 make dev
 make demo-check
 ```
 
-Gunakan branch UI di atas. Jangan pindah ke main lama lalu mengira dashboard baru sudah ikut dibangun. Jika port 3001 sudah menampilkan UI baru, gunakan proses yang berjalan itu.
+Dashboard baru sudah ada di main. Bila make tidak menemukan sh, tambahkan Git Bash ke PATH terminal sesuai docs/project/demo-script.md. Model AI butuh sekitar satu menit setelah layanan menyala. Panaskan saran foto sekali sebelum tampil dan jangan menjalankan build berat saat menunggu saran.
 
-### Menjalankan preview port 3001 sendiri
+> **Reset hanya jika diperlukan:** ikon reset atau `make demo` menghapus laporan dan klaim latihan. Jalankan sebelum latihan atau sebelum tampil, tidak di tengah presentasi. Setelah reset, coba saran foto sekali agar model AI sudah panas.
 
-```powershell
-$env:API_INTERNAL_URL='http://127.0.0.1:8090'
-$env:NEXT_PUBLIC_DEMO_MODE='true'
-cd web
-pnpm dev --port 3001
-```
-
-API, database, worker dan ML tetap berasal dari stack Docker. Bila make tidak menemukan sh, tambahkan Git Bash ke PATH terminal sesuai docs/project/demo-script.md. Jangan menjalankan build berat saat menunggu saran foto.
-
-> **Reset hanya jika diperlukan:** `make demo` mengembalikan cerita demo dan dapat menghapus data latihan. Jalankan hanya saat data latihan boleh hilang, lalu ulangi `make demo-check`. Jangan reset di tengah presentasi.
-
-**Snapshot kesiapan:** 20 pemeriksaan lulus, 0 gagal, 0 peringatan. Payung siap serah, kunci masih di penemu dan kalkulator meminta informasi. Periksa lagi sebelum tampil karena latihan dapat mengubah status. Model berjalan lokal; peta dasar Mapbox membutuhkan token dan internet.
+**Snapshot kesiapan 2 Desember 2026:** 20 pemeriksaan lulus, 0 gagal, 0 peringatan. Payung siap serah, kunci masih di penemu dan kalkulator meminta informasi. Periksa lagi sebelum tampil karena latihan dapat mengubah status. Model berjalan lokal; peta dasar Mapbox sudah dikonfigurasi dan membutuhkan internet.
 
 ## Pilih karakter, jalankan adegan
 
@@ -358,7 +354,7 @@ _Screenshot PDF halaman 17: Dashboard administrator dengan ringkasan nyata. Metr
 
 3. **Klaster, hotspot dan tren**: Buka **HDBSCAN Case Clustering** untuk anggota kelompok yang sudah ada. Gunakan **Lost & Found Hotspot Analytics** untuk sebaran lokasi dan **Trend Analytics** untuk pola waktu/kategori serta ekspor CSV.
 
-> **Konfigurasi peta:** MAPBOX_ACCESS_TOKEN belum tersedia pada lingkungan lokal yang diperiksa. Peta menjelaskan kondisi itu; tabel lokasi tetap dapat dibaca. Isi token di web/.env.local untuk port 3001 atau deploy/env/web.env untuk Docker, lalu mulai ulang proses web. Jangan memasukkan token ke Git.
+> **Konfigurasi peta:** token Mapbox sudah terpasang di laptop demo (deploy/env/web.env, tidak masuk Git), jadi peta dasar tampil selama ada internet. Tanpa internet, area peta menampilkan keterangan dan tabel lokasi tetap dapat dibaca.
 
 Peta memakai agregasi serta indikator lonjakan statistik. Klaster bukan bukti bahwa semua anggotanya barang yang sama. Model tidak dilatih ulang hanya dengan membuka dashboard.
 
@@ -391,16 +387,16 @@ Penemu kunci adalah akun tambahan Anggota Demo. Akun Budi tidak mempunyai setiap
 
 Gunakan hasil nyata. Jangan memperbaiki cerita di tengah presentasi dengan reset mendadak.
 
-| Gejala                               | Langkah yang dilakukan                                                                                                    |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
-| UI lama di port 8000                 | Buka localhost:3001/masuk untuk preview baru, atau bangun ulang Docker dari branch UI sebelum sesi.                       |
-| Kartu karakter tidak tampil          | Periksa apakah mode demo diaktifkan saat build/proses web dan apakah make demo sudah menyiapkan akun.                     |
-| Draf latihan muncul lagi             | Gunakan Buang draf pada toast saat pemulihan draf. Jangan mengirim draf lama tanpa meninjaunya.                           |
-| Saran foto tidak tersedia            | Pilih Coba saran lagi sekali, lalu isi manual. Baca hasil asli; jangan mengganti skor atau kategori dengan hasil buatan.  |
-| Kandidat kosong                      | Untuk adegan utama gunakan laporan earbuds seed yang sudah diperiksa. Laporan baru tidak dijamin mempunyai kandidat.      |
-| Checklist / serah terima tidak aktif | Periksa apakah kasus punya klaim, statusnya sesuai, barang di pos dan akun berwenang. Pintasan tidak melewati aturan API. |
-| Peta dasar kosong                    | Token Mapbox dan internet dibutuhkan. Baca tabel lokasi atau buka Trend Analytics.                                        |
-| Kode payung tidak berlaku            | Ambil kode aktif dari Siti. Reset cerita atau regenerasi hanya di luar adegan sesuai kebutuhan, jangan menebak kode.      |
+| Gejala                                   | Langkah yang dilakukan                                                                                                    |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Halaman tidak terbuka atau tampilan lama | Klik ikon Jalankan SimpanUGM lagi. Bila tetap lama, bangun ulang dengan make dev dari main sebelum sesi.                  |
+| Kartu karakter tidak tampil              | Periksa apakah mode demo diaktifkan saat build/proses web dan apakah make demo sudah menyiapkan akun.                     |
+| Draf latihan muncul lagi                 | Gunakan Buang draf pada toast saat pemulihan draf. Jangan mengirim draf lama tanpa meninjaunya.                           |
+| Saran foto tidak tersedia                | Pilih Coba saran lagi sekali, lalu isi manual. Baca hasil asli; jangan mengganti skor atau kategori dengan hasil buatan.  |
+| Kandidat kosong                          | Untuk adegan utama gunakan laporan earbuds seed yang sudah diperiksa. Laporan baru tidak dijamin mempunyai kandidat.      |
+| Checklist / serah terima tidak aktif     | Periksa apakah kasus punya klaim, statusnya sesuai, barang di pos dan akun berwenang. Pintasan tidak melewati aturan API. |
+| Peta dasar kosong                        | Token Mapbox dan internet dibutuhkan. Baca tabel lokasi atau buka Trend Analytics.                                        |
+| Kode payung tidak berlaku                | Ambil kode aktif dari Siti. Reset cerita atau regenerasi hanya di luar adegan sesuai kebutuhan, jangan menebak kode.      |
 
 > **Kalimat presenter**
 > "AI membantu mencari kandidat dan menjelaskan kemiripan. Skor bukan bukti kepemilikan. Petugas tetap memeriksa bukti dan memastikan serah terima benar."
@@ -430,8 +426,8 @@ hero-wallet-lost.jpg dan hero-earbuds-lost.jpg adalah turunan foto sumber yang s
 
 **Kredit lengkap:** data/demo/SOURCES.csv dan docs/project/demo-credits.md. Ilustrasi kampus serta empat karakter disediakan pemilik di transit-assets dan dioptimalkan untuk web. Ilustrasi bukan foto tim; tidak ada identitas asli yang dipakai untuk latihan.
 
-**Acuan antarmuka:** commit babf757, branch feat/web-login-demo-guide. Naskah singkat: docs/project/demo-script.md. Pemetaan fitur tersedia di docs/ux/owner-dashboard.md, finder-dashboard.md, officer-dashboard.md dan admin-dashboard.md. Resep pengisian ini merujuk formulir aktual serta cerita pada api/internal/demo/stories.go.
+**Acuan antarmuka:** commit 216db94, branch main. Naskah singkat: docs/project/demo-script.md. Pemetaan fitur tersedia di docs/ux/owner-dashboard.md, finder-dashboard.md, officer-dashboard.md dan admin-dashboard.md. Resep pengisian ini merujuk formulir aktual serta cerita pada api/internal/demo/stories.go.
 
 > **Batas interpretasi:** 14/14 foto hero pada pemeriksaan kategori bukan akurasi umum. Metrik monitoring pada data demo bukan hasil evaluasi populasi. Narasi merek dan ciri khusus seed adalah contoh cerita. Hasil inferensi foto, kandidat dan skor tetap ditampilkan asli.
 
-Screenshot diambil dari UI baru pada localhost:3001. Selama pengambilan gambar tidak ada laporan, klaim, penerimaan atau serah terima yang dikirim. Formulir contoh berhenti sebelum tombol konfirmasi; akun dan status cerita utama dipertahankan.
+Screenshot diambil dari UI baru; tampilannya sama dengan localhost:8000. Selama pengambilan gambar tidak ada laporan, klaim, penerimaan atau serah terima yang dikirim. Formulir contoh berhenti sebelum tombol konfirmasi; akun dan status cerita utama dipertahankan.

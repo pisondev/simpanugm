@@ -1,6 +1,6 @@
 # SimpanUGM live demo script
 
-Twelve-minute presentation kit, updated 22 October 2026. Operational instructions are
+Twelve-minute presentation kit, updated 2 December 2026. Operational instructions are
 in English; quoted speaker notes are Indonesian. The demonstration runs the real API,
 worker and local models. Anyone can explore the application outside the script.
 
@@ -11,7 +11,7 @@ in the PDF. The instructions below are the short presenter script.
 
 ## Preparation
 
-From the repository root on `feat/web-login-demo-guide`, build the current source
+From the repository root on `main`, build the current source
 and check the existing story:
 
 ```powershell
@@ -30,18 +30,8 @@ On PowerShell, if make cannot find `sh`, first add Git Bash to this process's PA
 $env:PATH = 'C:\Program Files\Git\bin;C:\Program Files\Git\usr\bin;' + $env:PATH
 ```
 
-The latest UI preview is at `http://localhost:3001/masuk`. To start that preview,
-keep the Docker API, database, worker and models running, then run in PowerShell:
-
-```powershell
-$env:API_INTERNAL_URL = 'http://127.0.0.1:8090'
-$env:NEXT_PUBLIC_DEMO_MODE = 'true'
-cd web
-pnpm dev --port 3001
-```
-
-Docker serves `http://localhost:8000` after its web image is rebuilt from the same
-UI branch. An older running image will show older screens. Mailpit is at
+Docker serves the new UI at `http://localhost:8000` once `make dev` has rebuilt the
+web image from `main`. An older running image shows older screens. Mailpit is at
 `http://localhost:8025`. The web container
 must be built with `NEXT_PUBLIC_DEMO_MODE=true`; do not change its default in source.
 Finish builds before interacting with the models. Verify model readiness, accounts,
@@ -51,10 +41,9 @@ photo step once to warm inference, then clear the rehearsal draft through the UI
 Demo data and scores are labelled as such. The landing footer explains this is a
 student project, not an official UGM service. Do not present demo outputs as an official
 accuracy evaluation. The report, matching and claim flows run locally. The Mapbox
-basemap is optional and requires internet plus `MAPBOX_ACCESS_TOKEN`, which is not
-configured in the checked local environment. The hotspot table remains available.
-For the port 3001 preview put the token in `web/.env.local`; for Docker use
-`deploy/env/web.env`, then restart the web process. Never commit the token.
+basemap requires internet plus `MAPBOX_ACCESS_TOKEN` in the ignored
+`deploy/env/web.env`; restart the web container after changing it and never commit
+the token. Without it the hotspot table remains available.
 The local pack has 168 attributed images. The seed-only account `Petugas Foto Demo`
 supports background report distribution and is not a primary presentation actor.
 Before a demo, `/bantuan` lists current post locations and opening hours; `/privasi` and
