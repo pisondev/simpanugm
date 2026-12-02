@@ -140,8 +140,8 @@ export default async function AiClustersPage({ searchParams }: { searchParams: P
                             <TableCell className="font-mono text-xs font-medium">{mem.code}</TableCell>
                             <TableCell className="font-medium">{mem.item_name}</TableCell>
                             <TableCell className="text-sm text-muted-foreground">{mem.category_name}</TableCell>
-                            <TableCell className="text-sm text-muted-foreground">{mem.location_name}</TableCell>
-                            <TableCell className="text-xs text-muted-foreground">{formatDateTime(mem.occurred_at)}</TableCell>
+                            <TableCell className="min-w-36 text-sm whitespace-normal text-muted-foreground">{mem.location_name}</TableCell>
+                            <TableCell className="min-w-36 text-xs whitespace-normal text-muted-foreground">{formatDateTime(mem.occurred_at)}</TableCell>
                             <TableCell className="text-right font-mono text-xs">{(mem.probability * 100).toFixed(0)}%</TableCell>
                             <TableCell className="text-right">
                               <div className="flex justify-end gap-1">
