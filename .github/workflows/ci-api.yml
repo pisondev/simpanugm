@@ -47,7 +47,7 @@ jobs:
         run: go vet -tags nodynamic ./... && go vet -tags integration,nodynamic ./...
 
       - name: Lint
-        uses: golangci/golangci-lint-action@v9
+        uses: golangci/golangci-lint-action@v10
         with:
           version: v2.15.0
           working-directory: api
